@@ -1,0 +1,72 @@
+[
+  {
+    "id": "user_1768290328515",
+    "name": "ram",
+    "email": "admin@gmail.com",
+    "password": "$2b$10$pK/yaZ94pcRYXKS5LuILYOxxPinWEx6kHgXRtxW43o75IzhFpVU8u",
+    "role": "admin",
+    "department": "cse",
+    "rollNumber": "",
+    "createdAt": "2026-01-13T07:45:28.515Z"
+  },
+  {
+    "id": "user_1768290429939",
+    "name": "sham",
+    "email": "student@gmail.com",
+    "password": "$2b$10$bkgSWwBGahhxAz8KHELNsO6eWH53dRIdKOId3.hh6xokH3uMGfpjC",
+    "role": "student",
+    "department": "cse",
+    "rollNumber": "4mh24ca001",
+    "createdAt": "2026-01-13T07:47:09.939Z"
+  },
+  {
+    "id": "user_1768293978918",
+    "name": "muruli",
+    "email": "muruli@gmail.com",
+    "password": "$2b$10$YPLD2ZvhhxxZTx74TVzLt.3qWKLqGebxZJ10rTGLz.rfEiD5Bwuva",
+    "role": "student",
+    "department": "cse-ai",
+    "rollNumber": "4mh24ca002",
+    "createdAt": "2026-01-13T08:46:18.918Z"
+  },
+  {
+    "id": "user_1768298212453",
+    "name": "ishaq",
+    "email": "student2@gmail.com",
+    "password": "$2b$10$UmsBmw0.J7yCIOBU0Kmcye.jQRTbyiKoB8uvqj6sNfGR6cz8w2Ovq",
+    "role": "student",
+    "department": "cse-ai",
+    "rollNumber": "4mh24ca029",
+    "createdAt": "2026-01-13T09:56:52.453Z"
+  },
+  {
+    "id": "user_1768484936969",
+    "name": "hemanth",
+    "email": "hemanth@gmail.com",
+    "password": "$2b$10$0Ai9czfq3Uv5sUzcNusIBewLfPyHU9FysDtMBDzgvUQtjJRp1JPRi",
+    "role": "student",
+    "department": "cse",
+    "rollNumber": "4mh24ca039",
+    "createdAt": "2026-01-15T13:48:56.969Z"
+  },
+  {
+    "id": "user_1768620855959",
+    "name": "student",
+    "email": "student3@gmail.com",
+    "password": "$2b$10$KsqIkjYP3P44Gy5e7rmLEOohsDj6Fucj0rgmyqzAzlxifJAT11aIu",
+    "role": "student",
+    "department": "cse-bs",
+    "rollNumber": "4mh24ca020",
+    "createdAt": "2026-01-17T03:34:15.959Z"
+  },
+  {
+    "id": "user_1768672012130",
+    "name": "preetham",
+    "email": "student4@gmail.com",
+    "password": "$2b$10$EqPoBglf7Ckt2Sb25RipWuTH5QXiVhbNgkISSlfgb7M4RumMPI8XG",
+    "role": "student",
+    "department": "CSE-IS",
+    "rollNumber": "4MH24CA0300",
+    "createdAt": "2026-01-17T17:46:52.132Z"
+  }
+]

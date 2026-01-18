@@ -1,0 +1,40 @@
+{
+    "categories": [
+        "Infrastructure",
+        "IT Services",
+        "Hostel",
+        "Canteen",
+        "Library",
+        "Transport",
+        "Classroom",
+        "Other"
+    ],
+    "priorities": [
+        "low",
+        "medium",
+        "high"
+    ],
+    "statuses": [
+        "Pending",
+        "in-progress",
+        "Resolved",
+        "Rejected"
+    ],
+    "maxFileSize": 10485760,
+    "allowedFileTypes": {
+        "photo": [
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".gif",
+            ".webp"
+        ],
+        "video": [
+            ".mp4",
+            ".mov",
+            ".avi",
+            ".mkv",
+            ".webm"
+        ]
+    }
+}

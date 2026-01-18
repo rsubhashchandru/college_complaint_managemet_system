@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Complaint Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            background: var(--bg-secondary);
+        }
+
+        .dashboard {
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 16px 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9375rem;
+        }
+
+        .user-role {
+            font-size: 0.8125rem;
+            opacity: 0.9;
+        }
+
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .complaints-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .complaint-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .complaint-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+
+        .complaint-card.pending {
+            border-left-color: var(--warning);
+        }
+
+        .complaint-card.in-progress {
+            border-left-color: var(--info);
+        }
+
+        .complaint-card.resolved {
+            border-left-color: var(--success);
+        }
+
+        .complaint-card.rejected {
+            border-left-color: var(--danger);
+        }
+
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .complaint-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .complaint-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .complaint-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .complaint-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .complaint-date {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .media-preview {
+            margin-top: 12px;
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+        }
+
+        .media-preview img,
+        .media-preview video {
+            max-width: 100%;
+            max-height: 300px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-content {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .user-info {
+                text-align: center;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-brand">🎓 Student Dashboard</div>
+                <div class="navbar-user">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Loading...</div>
+                        <div class="user-role" id="userEmail"></div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Complaints</div>
+                    <div class="stat-value" id="totalComplaints">0</div>
+                </div>
+                <div class="stat-card" style="border-left-color: var(--warning);">
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value" id="pendingComplaints">0</div>
+                </div>
+                <div class="stat-card" style="border-left-color: var(--info);">
+                    <div class="stat-label">In Progress</div>
+                    <div class="stat-value" id="inProgressComplaints">0</div>
+                </div>
+                <div class="stat-card" style="border-left-color: var(--success);">
+                    <div class="stat-label">Resolved</div>
+                    <div class="stat-value" id="resolvedComplaints">0</div>
+                </div>
+            </div>
+
+            <!-- Section Header -->
+            <div class="section-header">
+                <h2 class="section-title">My Complaints</h2>
+                <button class="btn btn-primary" onclick="openNewComplaintModal()">
+                    ➕ New Complaint
+                </button>
+            </div>
+
+            <!-- Complaints List -->
+            <div class="complaints-grid" id="complaintsContainer">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Complaint Modal -->
+    <div id="newComplaintModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Submit New Complaint</h3>
+                <button class="modal-close" onclick="closeNewComplaintModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newComplaintForm">
+                    <div class="form-group">
+                        <label class="form-label required">Title</label>
+                        <input type="text" class="form-input" name="title" required
+                            placeholder="Brief description of the issue">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Category</label>
+                        <select class="form-select" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="IT Services">IT Services</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Canteen">Canteen</option>
+                            <option value="Library">Library</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Classroom">Classroom</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Description</label>
+                        <textarea class="form-textarea" name="description" required
+                            placeholder="Provide detailed information about the complaint"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Type</label>
+                        <select class="form-select" name="type" id="complaintType" required
+                            onchange="toggleFileUpload()">
+                            <option value="text">Text Only</option>
+                            <option value="photo">With Photo</option>
+                            <option value="video">With Video</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group hidden" id="fileUploadGroup">
+                        <label class="form-label">Upload File</label>
+                        <input type="file" class="form-file" name="file" id="fileInput" accept="image/*,video/*">
+                        <p class="form-help">Max file size: 10MB</p>
+                    </div>
+
+                    <div id="formAlert"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeNewComplaintModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitComplaint()">Submit Complaint</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Complaint Modal -->
+    <div id="viewComplaintModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Complaint Details</h3>
+                <button class="modal-close" onclick="closeViewComplaintModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="complaintDetailsContainer">
+                <!-- Details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeViewComplaintModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/student-dashboard.js"></script>
+</body>
+
+</html>
